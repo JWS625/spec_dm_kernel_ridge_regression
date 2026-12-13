@@ -1,0 +1,26 @@
+function specdm_write_validation( ...
+    path,identifierName,identifier,epsilon,lambda,optimalValidationMetric)
+    identifier = identifier(:);
+    epsilon = epsilon(:);
+    lambda = lambda(:);
+    optimalValidationMetric = optimalValidationMetric(:);
+    numberOfRows = numel(identifier);
+    if numberOfRows == 0 || numel(epsilon) ~= numberOfRows || ...
+            numel(lambda) ~= numberOfRows || ...
+            numel(optimalValidationMetric) ~= numberOfRows
+        error('SpecDM:ValidationValues', ...
+            'Validation output columns must be nonempty and have equal lengths.');
+    end
+    values = [identifier,epsilon,lambda,optimalValidationMetric];
+    if any(~isfinite(values),'all') || any(identifier ~= fix(identifier)) || ...
+            any(identifier <= 0) || any(epsilon <= 0) || any(lambda <= 0) || ...
+            any(optimalValidationMetric <= 0)
+        error('SpecDM:ValidationValues','Validation values must be finite and positive.');
+    end
+    [directory,~,~] = fileparts(path);
+    if ~isfolder(directory), mkdir(directory); end
+    output = table(identifier,epsilon,lambda,optimalValidationMetric, ...
+        'VariableNames',{char(identifierName),'epsilon','lambda', ...
+        'optimal_validation_metric'});
+    writetable(output,path);
+end

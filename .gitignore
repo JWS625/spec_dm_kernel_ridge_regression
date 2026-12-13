@@ -1,0 +1,10 @@
+/results/
+/pics/
+/data/ppplate/*.npy
+
+*.asv
+*.fig
+*.log
+*.png
+*.pyc
+__pycache__/
