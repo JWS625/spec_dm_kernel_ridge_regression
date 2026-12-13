@@ -1,4 +1,4 @@
-# Spectral diffusion maps kernel ridge regression
+# Spectral analysis of diffusion maps kernel ridge regression
 
 ## Description
 
